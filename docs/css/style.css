@@ -644,9 +644,15 @@ main,
   will-change: transform, opacity;
 }
 
-.hero-h1.is-dropped .ld-char {
+.is-dropped .ld-char {
   opacity: 1;
   transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.ld-scroll-heading .ld-char {
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--char-delay, 0ms),
+    opacity 280ms ease var(--char-delay, 0ms);
 }
 
 .hero-desc {

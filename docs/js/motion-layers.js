@@ -320,46 +320,54 @@
   }
 
   /* =================================================================
-     3. Hero Headline "Letter Drop" Physics Entrance + Scroll Lift
+     3. Letter Drop Physics Helper + Hero & Section H2 Controllers
      ================================================================= */
+  function applyLetterDropMarkup(el, { staggerMs = 18, maxDelayBudget = 900, maxSpinDeg = 5.5 } = {}) {
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    el.setAttribute('aria-label', text);
+
+    if (prefersReducedMotion()) {
+      el.classList.add('is-dropped');
+      return;
+    }
+
+    const totalChars = text.replace(/\s+/g, '').length;
+    const stepMs = totalChars > 1 ? Math.min(staggerMs, maxDelayBudget / (totalChars - 1)) : staggerMs;
+    const words = text.split(' ');
+    el.textContent = '';
+
+    let charIndex = 0;
+    words.forEach((word, wIdx) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'ld-word';
+      wordSpan.setAttribute('aria-hidden', 'true');
+
+      for (const ch of word) {
+        const charSpan = document.createElement('span');
+        charSpan.className = 'ld-char';
+        const mag = 1.6 + (((charIndex * 7) % 10) / 9) * (maxSpinDeg - 1.6);
+        const rot = (charIndex % 2 === 0 ? 1 : -1) * mag;
+        charSpan.style.setProperty('--char-delay', `${(charIndex * stepMs).toFixed(1)}ms`);
+        charSpan.style.setProperty('--char-rot', `${rot.toFixed(1)}deg`);
+        charSpan.textContent = ch;
+        wordSpan.appendChild(charSpan);
+        charIndex++;
+      }
+
+      el.appendChild(wordSpan);
+      if (wIdx < words.length - 1) {
+        el.appendChild(document.createTextNode(' '));
+      }
+    });
+  }
+
   class HeroLetterDrop {
     constructor(selector) {
       this.el = document.querySelector(selector);
       if (!this.el) return;
 
-      const text = this.el.textContent.trim().replace(/\s+/g, ' ');
-      this.el.setAttribute('aria-label', text);
-
-      if (prefersReducedMotion()) {
-        this.el.classList.add('is-dropped');
-        return;
-      }
-
-      const words = text.split(' ');
-      this.el.textContent = '';
-
-      let charIndex = 0;
-      words.forEach((word, wIdx) => {
-        const wordSpan = document.createElement('span');
-        wordSpan.className = 'ld-word';
-        wordSpan.setAttribute('aria-hidden', 'true');
-
-        for (const ch of word) {
-          const charSpan = document.createElement('span');
-          charSpan.className = 'ld-char';
-          const rot = (charIndex % 2 === 0 ? 1 : -1) * (2.5 + ((charIndex * 3) % 4));
-          charSpan.style.setProperty('--char-delay', `${charIndex * 18}ms`);
-          charSpan.style.setProperty('--char-rot', `${rot.toFixed(1)}deg`);
-          charSpan.textContent = ch;
-          wordSpan.appendChild(charSpan);
-          charIndex++;
-        }
-
-        this.el.appendChild(wordSpan);
-        if (wIdx < words.length - 1) {
-          this.el.appendChild(document.createTextNode(' '));
-        }
-      });
+      applyLetterDropMarkup(this.el, { staggerMs: 18, maxDelayBudget: 900, maxSpinDeg: 5.5 });
+      if (prefersReducedMotion()) return;
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -389,6 +397,39 @@
         },
         { passive: true }
       );
+    }
+  }
+
+  class SectionLetterDrop {
+    constructor(selector) {
+      const headings = Array.from(document.querySelectorAll(selector));
+      if (headings.length === 0) return;
+
+      headings.forEach((h2) => {
+        h2.classList.add('ld-scroll-heading');
+        applyLetterDropMarkup(h2, { staggerMs: 12, maxDelayBudget: 170, maxSpinDeg: 4 });
+      });
+
+      if (prefersReducedMotion()) return;
+
+      if (!('IntersectionObserver' in window)) {
+        headings.forEach((h2) => h2.classList.add('is-dropped'));
+        return;
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+              entry.target.classList.add('is-dropped');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.2, rootMargin: '0px 0px -12% 0px' }
+      );
+
+      headings.forEach((h2) => io.observe(h2));
     }
   }
 
@@ -682,6 +723,7 @@
     new GravityParticlesBg('gravityParticlesCanvas');
     new CometInkTrail('cometInkCanvas');
     new HeroLetterDrop('#heroTitle');
+    new SectionLetterDrop('main > section h2');
     new FooterDotmark('dotmarkCanvas');
   });
 })();
