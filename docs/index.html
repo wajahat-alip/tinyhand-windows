@@ -58,6 +58,8 @@
   </script>
 </head>
 <body>
+  <!-- Layer 1: Gravity Particles Ambient Background Canvas -->
+  <canvas id="gravityParticlesCanvas" class="gravity-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- Quiet Navigation Bar -->
   <header class="site-header">
@@ -95,7 +97,7 @@
     <!-- Hero + Above-the-Fold Windows 11 Live Interactive Stage -->
     <section class="hero container" id="stageSection">
       <div class="hero-header">
-        <h1 class="hero-h1">A 3D presentation pointer built for Windows</h1>
+        <h1 class="hero-h1" id="heroTitle" aria-label="A 3D presentation pointer built for Windows">A 3D presentation pointer built for Windows</h1>
         <p class="hero-desc">
           Guide live demos and screencasts with 36 sculpted 3D hands, Chaikin-smoothed ink, and spotlight focus. Portable binary, zero install, and no click-lag.
         </p>
@@ -510,6 +512,14 @@
         Inspired by <a href="https://github.com/nilbuild/tinyhand" target="_blank" rel="noopener">nilbuild/tinyhand</a>
       </div>
     </div>
+
+    <!-- Layer 4: Giant Interactive Dotmark Footer Signature -->
+    <div class="dotmark-section">
+      <p class="dotmark-kicker">CRAFTED FOR WINDOWS BY</p>
+      <div class="dotmark-canvas-wrap">
+        <canvas id="dotmarkCanvas" class="dotmark-canvas" role="img" aria-label="WAJAHAT interactive halftone dotmark"></canvas>
+      </div>
+    </div>
   </footer>
 
   <!-- Windows-Native Download Quick-Start Modal -->
@@ -611,9 +621,13 @@
     </button>
   </div>
 
+  <!-- Layer 2: Velocity-Adaptive Comet Ink Cursor Ribbon Canvas -->
+  <canvas id="cometInkCanvas" class="comet-ink-canvas" aria-hidden="true"></canvas>
+
   <!-- Scripts -->
   <script src="js/interactive-pointer.js"></script>
   <script src="js/galaxy-button.js"></script>
+  <script src="js/motion-layers.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
