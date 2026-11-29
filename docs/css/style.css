@@ -682,6 +682,27 @@ main,
   font-variant-numeric: tabular-nums;
 }
 
+/* SmartScreen / VirusTotal trust note below hero CTA */
+.hero-trust-note {
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.trust-vt-link {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-style: dashed;
+  transition: color 0.15s ease;
+}
+.trust-vt-link:hover {
+  color: var(--text-secondary);
+}
+
 /* Windows 11 Framed Interactive Presentation Stage */
 .stage-wrapper {
   max-width: 1080px;
