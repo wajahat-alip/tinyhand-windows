@@ -1482,12 +1482,66 @@ main,
   text-align: center;
 }
 
+.dotmark-creator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 10;
+}
+
 .dotmark-kicker {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: 0;
+}
+
+.creator-ig-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #F4F4F6;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.creator-ig-icon,
+.creator-ig-arrow {
+  color: #F4F4F6;
+  transition: color 180ms var(--ease);
+  flex-shrink: 0;
+}
+
+.creator-ig-pill:hover,
+.creator-ig-pill:focus-visible {
+  border-color: hsl(75 100% 65%);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.creator-ig-pill:hover .creator-ig-icon,
+.creator-ig-pill:hover .creator-ig-arrow,
+.creator-ig-pill:focus-visible .creator-ig-icon,
+.creator-ig-pill:focus-visible .creator-ig-arrow {
+  color: hsl(75 100% 65%);
 }
 
 .dotmark-canvas-wrap {
@@ -1676,15 +1730,44 @@ main,
   color: var(--text-muted);
 }
 
+.modal-footer-wrap {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .modal-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule-subtle);
   font-size: 0.8125rem;
+}
+
+.modal-creator-line {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.modal-creator-ig {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 180ms var(--ease);
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.modal-creator-ig:hover,
+.modal-creator-ig:focus-visible {
+  color: hsl(75 100% 65%);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .modal-fallback-label {
@@ -2033,7 +2116,8 @@ main,
   .filter-tab,
   .hand-tile,
   .stage-toast,
-  .floating-cta {
+  .floating-cta,
+  .creator-ig-pill {
     transition-property: color, background-color, border-color, opacity;
   }
 }
