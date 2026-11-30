@@ -119,7 +119,8 @@ tinyhand-windows/
 ├── requirements.txt           # Python dependencies (PyQt6, Pillow, pynput, PyInstaller)
 ├── run.bat                    # Development Windows launcher
 ├── version_info.txt           # Windows PE version metadata (CompanyName, ProductName, FileVersion)
-├── SECURITY.md                # Security policy
+├── LICENSE                    # MIT License
+├── SECURITY.md                # Security policy & release verification
 ├── THIRD_PARTY_LICENSES.txt   # MIT license attribution for bundled assets
 └── README.md                  # Project documentation
 ```

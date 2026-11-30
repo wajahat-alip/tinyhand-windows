@@ -1477,7 +1477,7 @@ main,
 /* Layer 4: Giant Interactive Dotmark Footer Wordmark */
 .dotmark-section {
   margin-top: 40px;
-  padding-top: 28px;
+  padding-top: 34px;
   border-top: 1px solid var(--rule-subtle);
   text-align: center;
 }
@@ -1490,7 +1490,7 @@ main,
   gap: 10px 14px;
   margin-bottom: 14px;
   position: relative;
-  z-index: 10;
+  z-index: 15;
 }
 
 .dotmark-kicker {
@@ -1501,47 +1501,107 @@ main,
   margin-bottom: 0;
 }
 
-.creator-ig-pill {
+/* Social Icon Dock (@jatin-yadav05/social-icons inspired) */
+.social-dock {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: rgba(255, 255, 255, 0.04);
+  gap: 8px;
+  position: relative;
+  z-index: 15;
+}
+
+.social-dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-dock-btn,
+.social-dock-btn:link,
+.social-dock-btn:visited,
+.social-dock-btn:active {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #14151A;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  padding: 6px 14px;
-  color: #F4F4F6;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  text-decoration: none;
+  border-radius: 12px;
+  color: #F4F4F6 !important;
+  text-decoration: none !important;
   cursor: pointer;
   position: relative;
-  z-index: 10;
+  z-index: 15;
   pointer-events: auto;
-  transition: border-color 180ms var(--ease), transform 180ms var(--ease), background-color 180ms var(--ease);
+  will-change: transform;
+  transition:
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease),
+    background-color 180ms var(--ease),
+    box-shadow 220ms var(--ease);
 }
 
-.creator-ig-icon,
-.creator-ig-arrow {
-  color: #F4F4F6;
-  transition: color 180ms var(--ease);
+.social-dock-icon {
+  display: block;
   flex-shrink: 0;
+  color: inherit;
 }
 
-.creator-ig-pill:hover,
-.creator-ig-pill:focus-visible {
+.social-dock-btn:hover,
+.social-dock-btn:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+  background: #181A22;
   border-color: hsl(75 100% 65%);
-  background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-1px);
+  color: hsl(75 100% 65%) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 14px hsla(75, 100%, 65%, 0.22);
 }
 
-.creator-ig-pill:hover .creator-ig-icon,
-.creator-ig-pill:hover .creator-ig-arrow,
-.creator-ig-pill:focus-visible .creator-ig-icon,
-.creator-ig-pill:focus-visible .creator-ig-arrow {
-  color: hsl(75 100% 65%);
+.social-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(6px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #14151A;
+  border: 1px solid hsla(75, 100%, 65%, 0.4);
+  color: #F4F4F6;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  z-index: 25;
+  transition:
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: #14151A;
+  border-right: 1px solid hsla(75, 100%, 65%, 0.4);
+  border-bottom: 1px solid hsla(75, 100%, 65%, 0.4);
+  transform: translate(-50%, -4px) rotate(45deg);
+}
+
+.social-dock-item:hover .social-tooltip,
+.social-dock-btn:hover + .social-tooltip,
+.social-dock-btn:focus-visible + .social-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 .dotmark-canvas-wrap {
@@ -1753,9 +1813,12 @@ main,
   line-height: 1.45;
 }
 
-.modal-creator-ig {
-  color: var(--text-secondary);
-  text-decoration: none;
+.modal-creator-ig,
+.modal-creator-ig:link,
+.modal-creator-ig:visited,
+.modal-creator-ig:active {
+  color: #E4E7EF !important;
+  text-decoration: none !important;
   font-weight: 500;
   transition: color 180ms var(--ease);
   position: relative;
@@ -1765,9 +1828,8 @@ main,
 
 .modal-creator-ig:hover,
 .modal-creator-ig:focus-visible {
-  color: hsl(75 100% 65%);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: hsl(75 100% 65%) !important;
+  text-decoration: none !important;
 }
 
 .modal-fallback-label {
@@ -2117,7 +2179,8 @@ main,
   .hand-tile,
   .stage-toast,
   .floating-cta,
-  .creator-ig-pill {
+  .social-dock-btn,
+  .social-tooltip {
     transition-property: color, background-color, border-color, opacity;
   }
 }

@@ -2,7 +2,7 @@
 title Build TinyHandWindows.exe
 cd /d "%~dp0"
 
-set "PY_EXE=C:\Users\PC\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe"
+set "PY_EXE=%~dp0.venv\Scripts\python.exe"
 if not exist "%PY_EXE%" (
     set "PY_EXE=python"
 )
