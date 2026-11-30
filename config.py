@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional
 
 
 APP_NAME = "TinyHand Windows"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 
 def get_resource_dir() -> str:
